@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-container">
+        <div class="hero-text">
+            <h1>Find Your Dream Job in Ghana</h1>
+            <p>Search thousands of jobs and land your next career opportunity today.</p>
+            <form action="{{ url_for('jobs') }}" method="GET" class="job-search-form">
+                <input type="text" name="keyword" placeholder="Job title, keywords..." required>
+                <input type="text" name="location" placeholder="Location">
+                <button type="submit" class="btn-gold">Search Jobs</button>
+            </form>
+        </div>
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/hero-image.jpg') }}" alt="JobsGhana">
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs Section -->
+<section class="featured-jobs">
+    <div class="container">
+        <h2>Latest Jobs</h2>
+        <div class="job-listings">
+            {% if jobs %}
+                {% for job in jobs %}
+                <div class="job-card">
+                    <h3><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h3>
+                    <p class="company">{{ job.company }} - {{ job.location }}</p>
+                    <p class="job-type">Type: {{ job.job_type }} | Posted: {{ job.date_posted }}</p>
+                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-gold">Apply Now</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No jobs found at the moment. Please check back later.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Call-to-Action Section -->
+<section class="cta">
+    <div class="container cta-container">
+        <div class="cta-box">
+            <h3>Employers</h3>
+            <p>Post your job vacancies and reach thousands of job seekers instantly.</p>
+            <a href="{{ url_for('post_job') }}" class="btn-gold">Post a Job</a>
+        </div>
+        <div class="cta-box">
+            <h3>Job Seekers</h3>
+            <p>Sign up today and apply for the latest jobs across Ghana.</p>
+            <a href="{{ url_for('register') }}" class="btn-gold">Register</a>
+        </div>
+    </div>
+</section>
+
+<!-- Optional Advertisement Section -->
+<section class="ads-section">
+    <div class="container">
+        <!-- Ad placeholder, can insert ad scripts here -->
+    </div>
+</section>
+
+{% endblock %}
