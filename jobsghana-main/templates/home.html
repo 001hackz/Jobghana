@@ -5,8 +5,16 @@
 <section class="hero">
     <div class="container hero-container">
         <div class="hero-text">
-            <h1>Find Your Dream Job in Ghana</h1>
-            <p>Search thousands of jobs and land your next career opportunity today.</p>
+            {% if current_user.is_authenticated and (current_user.is_employer or current_user.role == 'employer') %}
+                <h1>Build Your Team in Ghana</h1>
+                <p>Reach talented professionals and grow your organisation with JobsGhana.</p>
+            {% elif current_user.is_authenticated %}
+                <h1>Find Your Next Opportunity</h1>
+                <p>Discover trusted jobs and take the next step in your career.</p>
+            {% else %}
+                <h1>Find Your Dream Job in Ghana</h1>
+                <p>Search trusted opportunities and take the next step in your career.</p>
+            {% endif %}
             <form action="{{ url_for('jobs') }}" method="GET" class="job-search-form">
                 <input type="text" name="keyword" placeholder="Job title, keywords..." required>
                 <input type="text" name="location" placeholder="Location">
@@ -14,7 +22,7 @@
             </form>
         </div>
         <div class="hero-image">
-            <img src="{{ url_for('static', filename='images/hero-image.jpg') }}" alt="JobsGhana">
+            <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="JobsGhana">
         </div>
     </div>
 </section>
@@ -27,10 +35,10 @@
             {% if jobs %}
                 {% for job in jobs %}
                 <div class="job-card">
-                    <h3><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h3>
+                    <h3><a href="{{ url_for('job_details', job_id=job.id) }}">{{ job.title }}</a></h3>
                     <p class="company">{{ job.company }} - {{ job.location }}</p>
-                    <p class="job-type">Type: {{ job.job_type }} | Posted: {{ job.date_posted }}</p>
-                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-gold">Apply Now</a>
+                    <p class="job-type">Posted: {{ job.date_posted.strftime('%Y-%m-%d') }}</p>
+                    <a href="{{ url_for('job_details', job_id=job.id) }}" class="btn-gold">View Job</a>
                 </div>
                 {% endfor %}
             {% else %}
@@ -43,16 +51,26 @@
 <!-- Call-to-Action Section -->
 <section class="cta">
     <div class="container cta-container">
-        <div class="cta-box">
-            <h3>Employers</h3>
-            <p>Post your job vacancies and reach thousands of job seekers instantly.</p>
-            <a href="{{ url_for('post_job') }}" class="btn-gold">Post a Job</a>
-        </div>
-        <div class="cta-box">
-            <h3>Job Seekers</h3>
-            <p>Sign up today and apply for the latest jobs across Ghana.</p>
-            <a href="{{ url_for('register') }}" class="btn-gold">Register</a>
-        </div>
+        {% if current_user.is_authenticated and (current_user.is_employer or current_user.role == 'employer') %}
+            <div class="cta-box">
+                <h3>Employers</h3>
+                <p>Post your job vacancies and reach thousands of job seekers instantly.</p>
+                <a href="{{ url_for('post_job') }}" class="btn-gold">Post a Job</a>
+            </div>
+        {% endif %}
+        {% if current_user.is_authenticated %}
+            <div class="cta-box">
+                {% if current_user.is_employer or current_user.role == 'employer' %}
+                    <h3>Employer Workspace</h3>
+                    <p>Manage your listings and reach qualified job seekers.</p>
+                    <a href="{{ url_for('dashboard') }}" class="btn-gold">Open Dashboard</a>
+                {% else %}
+                    <h3>Your Career Search</h3>
+                    <p>Explore the latest opportunities available across Ghana.</p>
+                    <a href="{{ url_for('jobs') }}" class="btn-gold">Browse Jobs</a>
+                {% endif %}
+            </div>
+        {% endif %}
     </div>
 </section>
 
