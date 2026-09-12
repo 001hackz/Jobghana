@@ -30,21 +30,10 @@
             <div class="job-card">
                 <h3><a href="{{ url_for('job_details', job_id=job.id) }}">{{ job.title }}</a></h3>
                 <p class="company">{{ job.company }} - {{ job.location }}</p>
-                <p class="job-type">Type: {{ job.job_type }} | Posted: {{ job.date_posted }}</p>
-                <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-gold">Apply Now</a>
+                <p class="job-type">Posted: {{ job.date_posted.strftime('%Y-%m-%d') }}</p>
+                <a href="{{ url_for('job_details', job_id=job.id) }}" class="btn-gold">View Job</a>
             </div>
             {% endfor %}
-
-            <!-- Pagination -->
-            <div class="pagination">
-                {% if pagination.has_prev %}
-                    <a href="{{ url_for('jobs', page=pagination.prev_num, keyword=request.args.get('keyword'), location=request.args.get('location'), job_type=request.args.get('job_type')) }}">&laquo; Prev</a>
-                {% endif %}
-                <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
-                {% if pagination.has_next %}
-                    <a href="{{ url_for('jobs', page=pagination.next_num, keyword=request.args.get('keyword'), location=request.args.get('location'), job_type=request.args.get('job_type')) }}">Next &raquo;</a>
-                {% endif %}
-            </div>
 
         {% else %}
             <p>No jobs found matching your criteria. Please adjust your search.</p>

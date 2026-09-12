@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+  <title id="title">JobsGhana</title>
+  <desc id="desc">JobsGhana black and gold logo</desc>
+  <rect width="520" height="120" rx="14" fill="#111111"/>
+  <rect x="12" y="12" width="96" height="96" rx="10" fill="#b08d2c"/>
+  <path d="M33 77V43h41v10H45v6h25c7 0 11 4 11 11v7H33zM45 68h24v-1H45zM84 43h10v34H84z" fill="#111111"/>
+  <text x="130" y="77" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="700" letter-spacing="1">Jobs<tspan fill="#d6b65a">Ghana</tspan></text>
+</svg>

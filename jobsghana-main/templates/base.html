@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JobsGhana</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="icon" href="{{ url_for('static', filename='images/logo.jpg') }}">
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
@@ -13,18 +13,19 @@
     <nav class="navbar">
         <div class="container">
             <a href="{{ url_for('home') }}" class="logo">
-                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="JobsGhana Logo">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="JobsGhana Logo">
             </a>
             <ul class="nav-links">
                 <li><a href="{{ url_for('home') }}">Home</a></li>
                 <li><a href="{{ url_for('jobs') }}">Jobs</a></li>
-                <li><a href="{{ url_for('post_job') }}">Post Job</a></li>
+                {% if current_user.is_authenticated and (current_user.is_employer or current_user.role == 'employer') %}
+                    <li><a href="{{ url_for('post_job') }}">Post Job</a></li>
+                {% endif %}
                 {% if 'user_id' in session %}
                     <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
                     <li><a href="{{ url_for('logout') }}">Logout</a></li>
                 {% else %}
                     <li><a href="{{ url_for('login') }}">Login</a></li>
-                    <li><a href="{{ url_for('register') }}">Register</a></li>
                 {% endif %}
             </ul>
             <div class="mobile-menu">
@@ -42,7 +43,7 @@
     <footer class="footer">
         <div class="container footer-container">
             <div class="footer-left">
-                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo" class="footer-logo">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="JobsGhana Logo" class="footer-logo">
                 <p>&copy; {{ current_year }} JobsGhana. All rights reserved.</p>
             </div>
             <div class="footer-right">
@@ -50,7 +51,9 @@
                 <ul>
                     <li><a href="{{ url_for('home') }}">Home</a></li>
                     <li><a href="{{ url_for('jobs') }}">Jobs</a></li>
-                    <li><a href="{{ url_for('post_job') }}">Post Job</a></li>
+                    {% if current_user.is_authenticated and (current_user.is_employer or current_user.role == 'employer') %}
+                        <li><a href="{{ url_for('post_job') }}">Post Job</a></li>
+                    {% endif %}
                     <li><a href="#">About</a></li>
                     <li><a href="#">Contact</a></li>
                     <li><a href="#">Privacy Policy</a></li>

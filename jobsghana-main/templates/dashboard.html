@@ -1,54 +1,89 @@
 {% extends "base.html" %}
 {% block content %}
 
-<!-- Dashboard Header -->
 <section class="dashboard-header">
     <div class="container">
-        <h1>Dashboard</h1>
-        <p>Manage your jobs, applications, and account settings.</p>
+        <h1>Welcome, {{ user.name or user.username }}</h1>
+        <p>Quick access to your account and recent activity.</p>
     </div>
 </section>
 
-<!-- Dashboard Content -->
 <section class="dashboard-content">
-    <div class="container">
-        {% if user.role == 'employer' %}
-            <h2>Your Posted Jobs</h2>
-            <a href="{{ url_for('post_job') }}" class="btn-gold">Post New Job</a>
-            <div class="job-listings">
+    <div class="container dashboard-grid">
+        <aside class="dashboard-sidebar">
+            <div class="card">
+                <h3>Your account</h3>
+                <p><strong>Name:</strong> {{ user.name or user.username }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>Role:</strong> {{ user_role }}</p>
+                <div class="actions">
+                    {% if user_role == 'employer' %}
+                        <a class="btn-gold" href="{{ url_for('post_job') }}">Post a Job</a>
+                        <a class="btn" href="{{ url_for('jobs') }}">View Jobs</a>
+                    {% else %}
+                        <a class="btn-gold" href="{{ url_for('jobs') }}">Browse Jobs</a>
+                    {% endif %}
+                    <a class="btn-outline" href="{{ url_for('logout') }}">Logout</a>
+                </div>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            {% if user_role == 'employer' %}
+                <div class="card">
+                    <h2>Your Employer Dashboard</h2>
+                    <p>Tools for posting and managing jobs.</p>
+                    <ul class="quick-list">
+                        <li><a href="{{ url_for('post_job') }}">Post a new job</a></li>
+                        <li><a href="{{ url_for('jobs') }}">View all jobs</a></li>
+                        <li><a href="#">Manage applicants (coming soon)</a></li>
+                    </ul>
+                </div>
+            {% else %}
+                <div class="card">
+                    <h2>Your Job Seeker Dashboard</h2>
+                    <p>Find jobs and track your applications.</p>
+                    <ul class="quick-list">
+                        <li><a href="{{ url_for('jobs') }}">Browse available jobs</a></li>
+                        <li><a href="#">Your applications (coming soon)</a></li>
+                        <li><a href="#">Saved jobs (coming soon)</a></li>
+                    </ul>
+                </div>
+            {% endif %}
+
+            <div class="card">
+                <h3>Recent Jobs</h3>
                 {% if jobs %}
-                    {% for job in jobs %}
-                    <div class="job-card">
-                        <h3><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h3>
-                        <p>{{ job.company }} - {{ job.location }}</p>
-                        <p>Type: {{ job.job_type }} | Posted: {{ job.date_posted }}</p>
-                        <div class="dashboard-actions">
-                            <a href="{{ url_for('edit_job', job_id=job.id) }}" class="btn-gold">Edit</a>
-                            <a href="{{ url_for('delete_job', job_id=job.id) }}" class="btn-red">Delete</a>
-                        </div>
+                    <div class="job-list">
+                        {% for job in jobs %}
+                            <div class="job-card small">
+                                <h4><a href="{{ url_for('job_details', job_id=job.id) }}">{{ job.title }}</a></h4>
+                                <p class="muted">{{ job.company }} — {{ job.location }}</p>
+                                <p class="muted">Posted: {{ job.date_posted.strftime('%Y-%m-%d') }}</p>
+                            </div>
+                        {% endfor %}
                     </div>
-                    {% endfor %}
                 {% else %}
-                    <p>You have not posted any jobs yet.</p>
+                    <p>No recent jobs found.</p>
                 {% endif %}
             </div>
-        {% elif user.role == 'job_seeker' %}
-            <h2>Your Applications</h2>
-            <div class="job-listings">
-                {% if applications %}
-                    {% for app in applications %}
-                    <div class="job-card">
-                        <h3><a href="{{ url_for('job_detail', job_id=app.job.id) }}">{{ app.job.title }}</a></h3>
-                        <p>{{ app.job.company }} - {{ app.job.location }}</p>
-                        <p>Status: {{ app.status }}</p>
-                    </div>
-                    {% endfor %}
-                {% else %}
-                    <p>You have not applied to any jobs yet.</p>
-                {% endif %}
-            </div>
-        {% endif %}
+        </main>
     </div>
 </section>
+
+<style>
+/* Basic dashboard layout styles (small, self-contained) */
+.dashboard-grid { display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+.dashboard-sidebar .card, .dashboard-main .card { padding: 16px; border-radius: 6px; background:var(--white); border:1px solid var(--border); box-shadow:0 3px 12px rgba(17,17,17,.07); }
+.dashboard-sidebar .card h3 { margin-top:0 }
+.actions { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap }
+.btn { padding:8px 12px; border-radius:4px; background:var(--charcoal); text-decoration:none; color:var(--white) }
+.btn-gold { background:var(--gold); color:var(--white); padding:8px 12px; border-radius:4px; text-decoration:none }
+.btn-outline { padding:8px 12px; border-radius:4px; border:1px solid var(--border); text-decoration:none; color:var(--charcoal) }
+.job-card.small { padding:10px 0; border-bottom:1px solid var(--border) }
+.muted { color:var(--muted); font-size:0.95rem }
+.quick-list { list-style:none; padding-left:0 }
+.quick-list li { margin:8px 0 }
+</style>
 
 {% endblock %}
